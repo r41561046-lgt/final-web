@@ -2,12 +2,11 @@
 
 import Link from 'next/link'
 import { Phone, Mail, MapPin, MessageCircle } from 'lucide-react'
-import { buildWAUrl, buildGeneralEnquiryMessage } from '@/lib/whatsapp'
+import { buildWAUrl, buildWAUrlAutoSend, buildGeneralEnquiryMessage } from '@/lib/whatsapp'
 
 const WA = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '919723097832'
-const WA_URL = buildWAUrl(
+const WA_URL = buildWAUrlAutoSend(
   buildGeneralEnquiryMessage({ sourcePage: 'Website Footer', pageUrl: 'https://radhekrishanacab.com/' }),
-  WA,
 )
 
 const quickLinks = [

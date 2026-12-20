@@ -9,7 +9,7 @@ import {
   Briefcase, CheckCircle, Smartphone, Clock, Settings,
   ArrowRight, Phone, MessageCircle,
 } from 'lucide-react'
-import { buildWAUrl, buildGeneralEnquiryMessage } from '@/lib/whatsapp'
+import { buildWAUrlAutoSend, buildGeneralEnquiryMessage } from '@/lib/whatsapp'
 import { jsonLdHtml, serviceJsonLd, breadcrumbJsonLd, PAGE_SEO_DEFAULTS } from '@/lib/site'
 import { buildPageMetadata } from '@/lib/seo'
 
@@ -19,10 +19,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata('services', PAGE_SEO_DEFAULTS.services)
 }
 
-const WA = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '919723097832'
-const WA_URL = buildWAUrl(
+const WA_URL = buildWAUrlAutoSend(
   buildGeneralEnquiryMessage({ sourcePage: 'Services Page', pageUrl: 'https://radhekrishanacab.com/services' }),
-  WA,
 )
 
 const services = [

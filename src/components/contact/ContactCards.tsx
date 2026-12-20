@@ -1,9 +1,9 @@
 'use client'
 
 import { Phone, MessageCircle, Mail, MapPin, Clock, ArrowUpRight } from 'lucide-react'
-import { buildWAUrl, buildGeneralEnquiryMessage } from '@/lib/whatsapp'
+import { buildWAUrlAutoSend, buildGeneralEnquiryMessage } from '@/lib/whatsapp'
 
-const whatsappUrl = buildWAUrl(
+const whatsappUrl = buildWAUrlAutoSend(
   buildGeneralEnquiryMessage({ sourcePage: 'Contact Us Page', pageUrl: 'https://radhekrishanacab.com/contact' }),
 )
 

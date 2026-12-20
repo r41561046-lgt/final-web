@@ -15,12 +15,26 @@
  * ready-to-open https://wa.me deep link.
  */
 
-export const DEFAULT_WA_NUMBER = '919723097832'
+/** Primary number — customer manually sends (booking forms, route pages, fare tables) */
+export const DEFAULT_WA_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '919723097832'
+
+/** Secondary number — auto-send on open (floating button, general enquiry, footer, blog, explore) */
+export const DEFAULT_WA_NUMBER_2 = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER_2 ?? DEFAULT_WA_NUMBER
+
 export const SITE_DOMAIN = 'radhekrishanacab.com'
 
 /** Build a wa.me deep link with a correctly URL-encoded message. */
 export function buildWAUrl(message: string, number: string = DEFAULT_WA_NUMBER): string {
   return `https://wa.me/${number.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`
+}
+
+/**
+ * Build a wa.me link that opens and AUTOMATICALLY sends the message.
+ * Uses the secondary number (NUMBER_2). Customer sees the chat pre-filled
+ * and WhatsApp sends it automatically on open.
+ */
+export function buildWAUrlAutoSend(message: string): string {
+  return `https://wa.me/${DEFAULT_WA_NUMBER_2.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`
 }
 
 /* ── Small formatting helpers ─────────────────────────────────────────────── */

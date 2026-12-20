@@ -6,7 +6,7 @@ import WALink from '@/components/ui/WALink'
 import FAQSection from '@/components/home/FAQSection'
 import Link from 'next/link'
 import { MessageCircle } from 'lucide-react'
-import { buildWAUrl, buildGeneralEnquiryMessage } from '@/lib/whatsapp'
+import { buildWAUrlAutoSend, buildGeneralEnquiryMessage } from '@/lib/whatsapp'
 import { jsonLdHtml, faqJsonLd, breadcrumbJsonLd, HOME_FAQS, PAGE_SEO_DEFAULTS } from '@/lib/site'
 import { buildPageMetadata } from '@/lib/seo'
 
@@ -16,10 +16,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata('faq', PAGE_SEO_DEFAULTS.faq)
 }
 
-const WA = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '919723097832'
-const WA_URL = buildWAUrl(
+const WA_URL = buildWAUrlAutoSend(
   buildGeneralEnquiryMessage({ sourcePage: 'FAQ Page', pageUrl: 'https://radhekrishanacab.com/faq' }),
-  WA,
 )
 
 export default function FAQPage() {

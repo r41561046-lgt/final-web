@@ -1,7 +1,7 @@
 'use client'
 
 import { MessageCircle } from 'lucide-react'
-import { buildWAUrl, buildGeneralEnquiryMessage } from '@/lib/whatsapp'
+import { buildWAUrl, buildWAUrlAutoSend, buildGeneralEnquiryMessage } from '@/lib/whatsapp'
 import { saveEnquiry } from '@/lib/save-enquiry'
 
 interface Props {
@@ -12,22 +12,39 @@ interface Props {
   label?: string
   className?: string
   variant?: 'floating' | 'inline' | 'primary'
+  /**
+   * autoSend=true  → uses secondary number (NUMBER_2), message pre-filled & auto-sends on WhatsApp open
+   * autoSend=false → uses primary number (NUMBER_1), customer reviews message before sending
+   * Floating button always uses autoSend=true (secondary number).
+   */
+  autoSend?: boolean
 }
 
 export default function WhatsAppButton({
-  whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '919723097832',
+  whatsappNumber,
   message,
   subject,
   label = 'WhatsApp Enquiry',
   className = '',
   variant = 'inline',
+  autoSend = false,
 }: Props) {
   const handleClick = () => {
     const pageTitle = typeof document !== 'undefined' ? document.title : ''
     const pageUrl   = typeof window  !== 'undefined' ? window.location.href : ''
 
     const msg = message ?? buildGeneralEnquiryMessage({ sourcePage: pageTitle, pageUrl })
-    const url = buildWAUrl(msg, whatsappNumber)
+
+    // Floating button & autoSend=true → secondary number (auto-sends)
+    // All booking forms → primary number (customer reviews before sending)
+    let url: string
+    if (variant === 'floating' || autoSend) {
+      url = buildWAUrlAutoSend(msg)
+    } else if (whatsappNumber) {
+      url = buildWAUrl(msg, whatsappNumber)
+    } else {
+      url = buildWAUrl(msg)
+    }
 
     // Save to admin panel (fire-and-forget)
     saveEnquiry({

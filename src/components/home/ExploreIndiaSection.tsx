@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { MapPin, ArrowRight, MessageCircle, Compass } from 'lucide-react'
-import { buildWAUrl, buildGeneralEnquiryMessage } from '@/lib/whatsapp'
+import { buildWAUrlAutoSend, buildGeneralEnquiryMessage } from '@/lib/whatsapp'
 
 interface Place {
   id: number
@@ -116,12 +116,11 @@ function PlaceCard({ place }: { place: Place }) {
 }
 
 export default function ExploreIndiaSection({ featuredPlaces, categories }: Props) {
-  const waMsg = buildWAUrl(
+  const waMsg = buildWAUrlAutoSend(
     buildGeneralEnquiryMessage({
       sourcePage: 'Homepage — Explore India Section',
       pageUrl: 'https://radhekrishanacab.com/',
     }),
-    WA,
   )
 
   return (

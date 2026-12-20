@@ -3,7 +3,7 @@ import Image from 'next/image'
 import { ArrowRight, MapPin, MessageCircle } from 'lucide-react'
 import { blogLocationLabel } from '@/lib/blog-location'
 import { prisma } from '@/lib/prisma'
-import { buildWAUrl, buildBlogInquiryMessage } from '@/lib/whatsapp'
+import { buildWAUrlAutoSend, buildBlogInquiryMessage } from '@/lib/whatsapp'
 
 const SITE_NAVY = '#10264A'
 const SITE_CYAN = '#08A9EE'
@@ -22,7 +22,7 @@ export default async function BlogSection() {
     prisma.contactSettings.findFirst().catch(() => null),
   ])
   if (posts.length === 0) return null
-  const whatsappNumber = (contactSettings?.whatsappNumber ?? process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '919723097832').replace(/\D/g, '')
+  const whatsappNumber = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER_2 ?? process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '919723097832').replace(/\D/g, '')
 
   return (
     <section style={{ background: '#f8fafc', padding: '64px 16px' }}>
@@ -49,14 +49,13 @@ export default async function BlogSection() {
             const cardDescription = post.excerpt
             const image = post.featuredImage
             const loc = blogLocationLabel(post)
-            const whatsappUrl = buildWAUrl(
+            const whatsappUrl = buildWAUrlAutoSend(
               buildBlogInquiryMessage({
                 title,
                 category: post.showCategory ? post.category : null,
                 source: 'Homepage Blog Section',
                 pageUrl: `/blog/${post.slug}`,
               }),
-              whatsappNumber,
             )
             const location = loc
 

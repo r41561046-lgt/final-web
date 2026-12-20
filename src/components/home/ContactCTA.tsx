@@ -1,10 +1,8 @@
 import { Phone, MessageCircle } from 'lucide-react'
-import { buildWAUrl, buildGeneralEnquiryMessage } from '@/lib/whatsapp'
+import { buildWAUrlAutoSend, buildGeneralEnquiryMessage } from '@/lib/whatsapp'
 
-const WA = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '919723097832'
-const WA_URL = buildWAUrl(
+const WA_URL = buildWAUrlAutoSend(
   buildGeneralEnquiryMessage({ sourcePage: 'Homepage — Contact CTA', pageUrl: 'https://radhekrishanacab.com/' }),
-  WA,
 )
 
 export default function ContactCTA() {

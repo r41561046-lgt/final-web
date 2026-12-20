@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { Search, MapPin, ArrowRight, Phone, MessageCircle, Route as RouteIcon, LoaderCircle } from 'lucide-react'
-import { buildWAUrl, buildGeneralEnquiryMessage } from '@/lib/whatsapp'
+import { buildWAUrlAutoSend, buildGeneralEnquiryMessage } from '@/lib/whatsapp'
 
 interface City {
   id: number
@@ -30,10 +30,8 @@ interface SearchSuggestion {
   fare?: number | null
 }
 
-const WA = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '919723097832'
-const WA_URL = buildWAUrl(
+const WA_URL = buildWAUrlAutoSend(
   buildGeneralEnquiryMessage({ sourcePage: 'Routes Page', pageUrl: 'https://radhekrishanacab.com/routes' }),
-  WA,
 )
 
 export default function RoutesClient({ cities, popularCities, total, page, pages, initialSearch = '' }: Props) {
