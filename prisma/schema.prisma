@@ -117,17 +117,6 @@ model SeoSettings {
   updatedAt   DateTime @updatedAt
 }
 
-model AuditLog {
-  id        Int       @id @default(autoincrement())
-  adminId   Int
-  action    String
-  entity    String
-  entityId  String?
-  details   String?
-  createdAt DateTime  @default(now())
-  admin     AdminUser @relation(fields: [adminId], references: [id])
-}
-
 // ═══════════════════════════════════════════════════════════════
 // EXPLORE INDIA — Tourist Places System
 // ═══════════════════════════════════════════════════════════════

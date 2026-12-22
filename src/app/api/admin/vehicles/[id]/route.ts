@@ -35,7 +35,7 @@ export async function GET(
   const { id } = await ctx.params
   const vehicle = await prisma.vehicle.findUnique({
     where: { id: parseInt(id) },
-    include: { _count: { select: { routePrices: true, bookings: true } } },
+    include: { _count: { select: { routePrices: true } } },
   })
   if (!vehicle) return Response.json({ error: 'Vehicle not found' }, { status: 404 })
   return Response.json({ vehicle })
@@ -92,14 +92,6 @@ export async function DELETE(
 
   const { id } = await ctx.params
   const vehicleId = parseInt(id)
-
-  const bookingCount = await prisma.booking.count({ where: { vehicleId } })
-  if (bookingCount > 0) {
-    return Response.json(
-      { error: `Cannot delete vehicle — it has ${bookingCount} bookings. Deactivate it instead.` },
-      { status: 409 }
-    )
-  }
 
   await prisma.vehicle.delete({ where: { id: vehicleId } })
   revalidatePath('/')

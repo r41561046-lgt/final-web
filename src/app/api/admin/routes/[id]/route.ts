@@ -95,14 +95,6 @@ export async function DELETE(
   const { id } = await ctx.params
   const routeId = parseInt(id)
 
-  const bookingCount = await prisma.booking.count({ where: { routeId } })
-  if (bookingCount > 0) {
-    return Response.json(
-      { error: `Cannot delete route — it has ${bookingCount} bookings. Deactivate it instead.` },
-      { status: 409 }
-    )
-  }
-
   // RoutePrice records cascade-delete via onDelete: Cascade in schema
   await prisma.route.delete({ where: { id: routeId } })
   revalidatePath('/')

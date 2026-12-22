@@ -46,7 +46,7 @@ export async function GET(request: NextRequest) {
       include: {
         originCity: { select: { id: true, name: true, slug: true } },
         destinationCity: { select: { id: true, name: true, slug: true } },
-        _count: { select: { priceOverrides: true, bookings: true } },
+        _count: { select: { priceOverrides: true } },
       },
       orderBy: [{ originCity: { name: 'asc' } }, { destinationCity: { name: 'asc' } }],
       skip: (page - 1) * perPage,

@@ -33,7 +33,7 @@ export default async function RoutesPage({ searchParams }: PageProps) {
       include: {
         originCity: { select: { name: true } },
         destinationCity: { select: { name: true } },
-        _count: { select: { priceOverrides: true, bookings: true } },
+        _count: { select: { priceOverrides: true } },
       },
       orderBy: [{ originCity: { name: 'asc' } }, { destinationCity: { name: 'asc' } }],
       skip: (page - 1) * perPage,
@@ -110,7 +110,6 @@ export default async function RoutesPage({ searchParams }: PageProps) {
                       {route.distanceKm ? `${Number(route.distanceKm)} km` : '—'}
                     </td>
                     <td className="px-4 py-3 text-gray-600">{route._count.priceOverrides}</td>
-                    <td className="px-4 py-3 text-gray-600">{route._count.bookings}</td>
                     <td className="px-4 py-3">
                       <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${route.isActive ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}`}>
                         {route.isActive ? 'Active' : 'Inactive'}
@@ -120,7 +119,7 @@ export default async function RoutesPage({ searchParams }: PageProps) {
                       <div className="flex items-center gap-2">
                         <Link href={`/admin/routes/${route.id}/edit`} className="text-xs text-[#1a3a6b] hover:text-[#f59e0b] font-medium">Edit</Link>
                         <Link href={`/admin/pricing?routeId=${route.id}`} className="text-xs text-purple-600 hover:text-purple-800 font-medium">Pricing</Link>
-                        <RouteActions routeId={route.id} routeName={`${route.originCity.name} → ${route.destinationCity.name}`} bookingCount={route._count.bookings} />
+                        <RouteActions routeId={route.id} routeName={`${route.originCity.name} → ${route.destinationCity.name}`} bookingCount={0} />
                       </div>
                     </td>
                   </tr>

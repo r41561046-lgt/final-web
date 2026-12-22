@@ -22,7 +22,7 @@ export default async function VehiclesPage({ searchParams }: PageProps) {
   const [vehicles, total] = await Promise.all([
     prisma.vehicle.findMany({
       where,
-      include: { _count: { select: { routePrices: true, bookings: true } } },
+      include: { _count: { select: { routePrices: true } } },
       orderBy: { displayOrder: 'asc' },
       skip: (page - 1) * perPage,
       take: perPage,
@@ -95,7 +95,7 @@ export default async function VehiclesPage({ searchParams }: PageProps) {
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2">
                         <Link href={`/admin/vehicles/${v.id}/edit`} className="text-xs text-[#1a3a6b] hover:text-[#f59e0b] font-medium">Edit</Link>
-                        <VehicleAdminActions vehicleId={v.id} vehicleName={v.name} bookingCount={v._count.bookings} />
+                        <VehicleAdminActions vehicleId={v.id} vehicleName={v.name} bookingCount={0} />
                       </div>
                     </td>
                   </tr>
