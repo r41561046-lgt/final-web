@@ -244,46 +244,33 @@ export async function GET(req: NextRequest) {
       results.cities = CITIES.length
     }
 
-    // ── STEP 4: Routes (batched) ───────────────────────────────────────────
+    // ── STEP 4: Routes (batched by from/to city index) ────────────────────
     if (step === 'all' || step === 'routes') {
-      const cities = await prisma.city.findMany({ select: { id: true, name: true, slug: true } })
-      const cityMap = new Map(cities.map(c => [c.slug, c]))
-      const vehicles = await prisma.vehicle.findMany({ select: { id: true, perKmRate: true, minimumFare: true, minimumBillableKm: true } })
+      const fromIdx = parseInt(req.nextUrl.searchParams.get('from') ?? '0')
+      const toIdx   = parseInt(req.nextUrl.searchParams.get('to')   ?? '20')
+
+      const cities = await prisma.city.findMany({ select: { id: true, name: true, slug: true }, orderBy: { id: 'asc' } })
+      const slice  = cities.slice(fromIdx, toIdx)
 
       let routeCount = 0
-      const BATCH = 20
-
-      for (let i = 0; i < cities.length; i++) {
-        const origin = cities[i]
-        for (let j = 0; j < cities.length; j++) {
-          if (i === j) continue
-          const dest = cities[j]
+      for (const origin of slice) {
+        for (const dest of cities) {
+          if (origin.id === dest.id) continue
           const slug = `${origin.slug}-to-${dest.slug}`
-          const km = getDist(origin.slug, dest.slug)
+          const km   = getDist(origin.slug, dest.slug)
           const { seoTitle, seoDescription, seoKeywords } = genSeo(origin.name, dest.name, km)
 
           await prisma.route.upsert({
-            where: { slug },
+            where:  { slug },
             update: { distanceKm: km, estimatedHours: Math.round(km / 50 * 10) / 10, seoTitle, seoDescription, seoKeywords, isActive: true },
-            create: {
-              slug,
-              originCityId: origin.id,
-              destinationCityId: dest.id,
-              distanceKm: km,
-              estimatedHours: Math.round(km / 50 * 10) / 10,
-              seoTitle, seoDescription, seoKeywords,
-              isActive: true,
-            },
+            create: { slug, originCityId: origin.id, destinationCityId: dest.id, distanceKm: km, estimatedHours: Math.round(km / 50 * 10) / 10, seoTitle, seoDescription, seoKeywords, isActive: true },
           })
           routeCount++
         }
-
-        // Checkpoint every 10 origin cities
-        if ((i + 1) % 10 === 0) {
-          console.log(`Routes: ${i + 1}/${cities.length} origins done (${routeCount} routes)`)
-        }
       }
       results.routes = routeCount
+      results.nextFrom = toIdx
+      results.totalCities = cities.length
     }
 
     return NextResponse.json({ ok: true, seeded: results })
