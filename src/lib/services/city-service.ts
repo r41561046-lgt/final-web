@@ -4,7 +4,7 @@ import { prisma } from '../prisma'
 export async function getCitiesWithRouteCounts(page = 1, perPage = 24, search = '') {
   const where: Prisma.CityWhereInput = {
     isActive: true,
-    ...(search ? { name: { contains: search, mode: 'insensitive' } } : {}),
+    ...(search ? { name: { contains: search } } : {}),
   }
 
   const [cities, total] = await Promise.all([

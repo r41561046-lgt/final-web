@@ -30,8 +30,8 @@ export async function POST(req: NextRequest) {
   const { originCity, destCity, distanceKm, prices } = parsed.data
 
   const [oCity, dCity] = await Promise.all([
-    prisma.city.findFirst({ where: { name: { equals: originCity, mode: 'insensitive' } } }),
-    prisma.city.findFirst({ where: { name: { equals: destCity,   mode: 'insensitive' } } }),
+    prisma.city.findFirst({ where: { name: { equals: originCity } } }),
+    prisma.city.findFirst({ where: { name: { equals: destCity   } } }),
   ])
 
   if (!oCity) return Response.json({ error: `City "${originCity}" not found` }, { status: 404 })

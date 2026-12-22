@@ -30,7 +30,7 @@ export async function GET(request: NextRequest) {
   const perPage = 20
 
   const where: Prisma.CityWhereInput = search
-    ? { name: { contains: search, mode: 'insensitive' } }
+    ? { name: { contains: search } }
     : {}
 
   const [cities, total] = await Promise.all([

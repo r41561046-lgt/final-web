@@ -21,8 +21,8 @@ export default async function RoutesPage({ searchParams }: PageProps) {
   const where: Prisma.RouteWhereInput = search
     ? {
         OR: [
-          { originCity: { name: { contains: search, mode: 'insensitive' } } },
-          { destinationCity: { name: { contains: search, mode: 'insensitive' } } },
+          { originCity: { name: { contains: search } } },
+          { destinationCity: { name: { contains: search } } },
         ],
       }
     : {}

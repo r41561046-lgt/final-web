@@ -59,14 +59,11 @@ function FeaturedCard({ post }: { post: PostItem }) {
   )
 }
 
-function PostCard({ post, index }: { post: PostItem; index: number }) {
-  const { ref, visible } = useReveal()
+function PostCard({ post, index: _index }: { post: PostItem; index: number }) {
   const loc = locationLabel(post)
 
   return (
-    <div ref={ref}
-      className={`${styles.postReveal} ${visible ? styles.postRevealVisible : ''}`}
-      style={{ transitionDelay: visible ? `${index * 0.06}s` : '0s' }}>
+    <div>
       <Link href={`/blog/${post.slug}`} className={styles.postLink}>
         <article className={styles.postCard}>
           <div className={styles.postImage}>

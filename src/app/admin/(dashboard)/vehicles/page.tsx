@@ -17,7 +17,7 @@ export default async function VehiclesPage({ searchParams }: PageProps) {
   const search = params.search ?? ''
   const perPage = 20
 
-  const where: Prisma.VehicleWhereInput = search ? { name: { contains: search, mode: 'insensitive' } } : {}
+  const where: Prisma.VehicleWhereInput = search ? { name: { contains: search } } : {}
 
   const [vehicles, total] = await Promise.all([
     prisma.vehicle.findMany({

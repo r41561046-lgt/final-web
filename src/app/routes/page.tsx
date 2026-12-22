@@ -42,7 +42,7 @@ export default async function RoutesPage({ searchParams }: PageProps) {
 
   const where: Prisma.CityWhereInput = {
     isActive: true,
-    ...(search ? { name: { contains: search, mode: 'insensitive' } } : {}),
+    ...(search ? { name: { contains: search } } : {}),
   }
 
   let citiesRaw: CityWithCount[] = []

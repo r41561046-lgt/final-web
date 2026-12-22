@@ -23,8 +23,8 @@ export async function GET(req: NextRequest) {
     return Response.json({ error: 'originCity and destCity required' }, { status: 400 })
 
   const [originCity, destCity, vehicles] = await Promise.all([
-    prisma.city.findFirst({ where: { name: { equals: originName, mode: 'insensitive' } } }),
-    prisma.city.findFirst({ where: { name: { equals: destName,   mode: 'insensitive' } } }),
+    prisma.city.findFirst({ where: { name: { equals: originName } } }),
+    prisma.city.findFirst({ where: { name: { equals: destName   } } }),
     prisma.vehicle.findMany({ where: { isActive: true }, orderBy: { displayOrder: 'asc' } }),
   ])
 

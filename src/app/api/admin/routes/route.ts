@@ -34,8 +34,8 @@ export async function GET(request: NextRequest) {
   const where: Prisma.RouteWhereInput = search
     ? {
         OR: [
-          { originCity: { name: { contains: search, mode: 'insensitive' } } },
-          { destinationCity: { name: { contains: search, mode: 'insensitive' } } },
+          { originCity: { name: { contains: search } } },
+          { destinationCity: { name: { contains: search } } },
         ],
       }
     : {}
