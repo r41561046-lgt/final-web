@@ -9,13 +9,12 @@ datasource db {
 }
 
 model AdminUser {
-  id           Int        @id @default(autoincrement())
-  username     String     @unique
-  email        String     @unique
+  id           Int      @id @default(autoincrement())
+  username     String   @unique
+  email        String   @unique
   passwordHash String
-  createdAt    DateTime   @default(now())
-  updatedAt    DateTime   @updatedAt
-  auditLogs    AuditLog[]
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 }
 
 model Vehicle {
@@ -35,7 +34,6 @@ model Vehicle {
   createdAt               DateTime     @default(now())
   updatedAt               DateTime     @updatedAt
   routePrices             RoutePrice[]
-  bookings                Booking[]
 }
 
 model City {
@@ -71,7 +69,6 @@ model Route {
   createdAt         DateTime     @default(now())
   updatedAt         DateTime     @updatedAt
   priceOverrides    RoutePrice[]
-  bookings          Booking[]
 }
 
 model RoutePrice {
@@ -92,43 +89,6 @@ model RoutePrice {
   updatedAt       DateTime @updatedAt
 
   @@unique([routeId, vehicleId])
-}
-
-model Booking {
-  id             Int      @id @default(autoincrement())
-  reference      String   @unique
-  tripType       String   @default("ONE_WAY")
-  status         String   @default("PENDING")
-  customerName   String
-  customerPhone  String
-  customerEmail  String?
-  pickupLocation String
-  destination    String
-  pickupDate     DateTime
-  pickupTime     String
-  returnDate     DateTime?
-  passengerCount Int      @default(1)
-  message        String?
-  vehicleId      Int?
-  routeId        Int?
-  fareSnapshot   String?
-  estimatedFare  Float?
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
-  vehicle        Vehicle? @relation(fields: [vehicleId], references: [id])
-  route          Route?   @relation(fields: [routeId], references: [id])
-}
-
-model ContactEnquiry {
-  id        Int      @id @default(autoincrement())
-  name      String
-  phone     String
-  email     String?
-  subject   String?
-  message   String
-  isRead    Boolean  @default(false)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
 }
 
 model ContactSettings {
