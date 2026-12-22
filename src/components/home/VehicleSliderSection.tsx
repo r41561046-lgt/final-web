@@ -221,10 +221,10 @@ export default function VehicleSliderSection() {
               <button
                 key={v.id}
                 onClick={() => setActiveIdx(i)}
-                className={`shrink-0 inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
+                className={`shrink-0 inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer ${
                   isSelected
                     ? 'bg-[#08A9EE] text-white shadow-lg shadow-[#08A9EE]/40 border border-[#08A9EE]'
-                    : 'bg-white/5 text-gray-300 hover:bg-white/10 border border-white/10'
+                    : 'bg-white/15 text-gray-200 hover:bg-white/25 border border-white/30'
                 }`}
               >
                 <span className="whitespace-nowrap">{v.name}</span>
@@ -260,19 +260,19 @@ export default function VehicleSliderSection() {
                 />
               </div>
 
-              {/* Prev / Next controls — Perfectly Aligned & Never Squished */}
+              {/* Prev / Next controls */}
               <div className="flex items-center justify-between w-full max-w-xl mx-auto mt-4 px-1 gap-2">
                 <button
                   onClick={prevCar}
                   aria-label="Previous Car"
-                  className="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white border border-white/20 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold cursor-pointer transition-colors"
+                  className="inline-flex items-center gap-2 bg-[#08A9EE] hover:bg-[#0798d4] text-white px-5 py-2.5 rounded-xl text-sm font-bold cursor-pointer shadow-md"
                 >
-                  <ChevronLeft size={16} />
+                  <ChevronLeft size={18} />
                   <span>Prev</span>
                 </button>
 
                 <div className="text-center">
-                  <span className="text-xs sm:text-sm font-bold text-[#08A9EE]">
+                  <span className="text-sm font-extrabold text-[#08A9EE]">
                     {activeCar.name}
                   </span>
                 </div>
@@ -280,10 +280,10 @@ export default function VehicleSliderSection() {
                 <button
                   onClick={nextCar}
                   aria-label="Next Car"
-                  className="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white border border-white/20 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold cursor-pointer transition-colors"
+                  className="inline-flex items-center gap-2 bg-[#08A9EE] hover:bg-[#0798d4] text-white px-5 py-2.5 rounded-xl text-sm font-bold cursor-pointer shadow-md"
                 >
                   <span>Next</span>
-                  <ChevronRight size={16} />
+                  <ChevronRight size={18} />
                 </button>
               </div>
             </div>
@@ -397,10 +397,10 @@ export default function VehicleSliderSection() {
                 <button
                   key={f.id}
                   onClick={() => setFilterCat(f.id as typeof filterCat)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
                     filterCat === f.id
                       ? 'bg-[#08A9EE] text-white'
-                      : 'bg-white/5 text-gray-300 hover:bg-white/10 border border-white/10'
+                      : 'bg-white/15 text-gray-200 hover:bg-white/25 border border-white/30'
                   }`}
                 >
                   {f.label}
