@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight, MapPin, LayoutGrid } from 'lucide-react'
 import styles from './BlogPages.module.css'
@@ -27,32 +27,11 @@ function locationLabel(post: PostItem): string | null {
   return parts.length ? parts.join(', ') : null
 }
 
-function useReveal() {
-  const ref = useRef<HTMLDivElement>(null)
-  const [visible, setVisible] = useState(false)
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const obs = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) { setVisible(true); obs.disconnect() }
-      },
-      { threshold: 0.06, rootMargin: '0px 0px -30px 0px' }
-    )
-    obs.observe(el)
-    return () => obs.disconnect()
-  }, [])
-
-  return { ref, visible }
-}
-
 function FeaturedCard({ post }: { post: PostItem }) {
-  const { ref, visible } = useReveal()
   const loc = locationLabel(post)
 
   return (
-    <div ref={ref} className={`${styles.featuredReveal} ${visible ? styles.featuredRevealVisible : ''}`}>
+    <div>
       <Link href={`/blog/${post.slug}`} className={styles.featuredLink}>
         <article className={styles.featuredCard}>
           <div className={styles.featuredImage}>
