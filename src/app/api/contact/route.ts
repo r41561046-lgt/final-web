@@ -1,5 +1,4 @@
 import { NextRequest } from 'next/server'
-import { prisma } from '@/lib/prisma'
 import { z } from 'zod'
 
 const ContactSchema = z.object({
@@ -10,31 +9,17 @@ const ContactSchema = z.object({
   message: z.string().min(5).max(1000),
 })
 
+// DB save removed — enquiries go directly via WhatsApp.
+// No DB write = no storage growth, no DB round-trip on form submit.
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json()
     const parsed = ContactSchema.safeParse(body)
-
     if (!parsed.success) {
       return Response.json({ error: 'Invalid input', issues: parsed.error.issues }, { status: 400 })
     }
-
-    const { name, phone, email, subject, message } = parsed.data
-
-    await prisma.contactEnquiry.create({
-      data: {
-        name,
-        phone,
-        email: email || null,
-        subject: subject || null,
-        message,
-      },
-    })
-
     return Response.json({ success: true })
-  } catch (error) {
-    console.error('Contact form error:', error)
-    return Response.json({ error: 'Failed to save enquiry' }, { status: 500 })
+  } catch {
+    return Response.json({ error: 'Invalid request' }, { status: 400 })
   }
 }
-
