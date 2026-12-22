@@ -45,7 +45,7 @@ export async function GET(req: NextRequest) {
   const perPage = 50
   const where: Record<string, unknown> = {}
   if (status) where.status = status
-  if (search) where.OR = [{ name: { contains: search, mode: 'insensitive' } }, { cityName: { contains: search, mode: 'insensitive' } }]
+  if (search) where.OR = [{ name: { contains: search } }, { cityName: { contains: search } }]
   const [places, total] = await Promise.all([
     prisma.touristPlace.findMany({ where, include: { state: true, category: true }, orderBy: { updatedAt: 'desc' }, skip: (page - 1) * perPage, take: perPage }),
     prisma.touristPlace.count({ where }),

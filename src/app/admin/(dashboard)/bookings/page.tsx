@@ -31,9 +31,9 @@ export default async function BookingsPage({ searchParams }: PageProps) {
   const where: Record<string, unknown> = {}
   if (search) {
     where.OR = [
-      { customerName: { contains: search, mode: 'insensitive' } },
-      { customerPhone: { contains: search, mode: 'insensitive' } },
-      { reference: { contains: search, mode: 'insensitive' } },
+      { customerName: { contains: search } },
+      { customerPhone: { contains: search } },
+      { reference: { contains: search } },
     ]
   }
   if (status) where.status = status
