@@ -5,14 +5,12 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import {
   LayoutDashboard, Car, MapPin, Navigation, IndianRupee,
-  CalendarCheck, MessageSquare, Settings, LogOut, FileText,
+  Settings, LogOut, FileText,
   Menu, X, ChevronRight, Search, Tags,
 } from 'lucide-react'
 
 const navItems = [
   { href: '/admin', icon: LayoutDashboard, label: 'Dashboard', exact: true },
-  { href: '/admin/bookings', icon: CalendarCheck, label: 'Bookings' },
-  { href: '/admin/enquiries', icon: MessageSquare, label: 'Enquiries' },
   { href: '/admin/cities', icon: MapPin, label: 'Cities' },
   { href: '/admin/routes', icon: Navigation, label: 'Routes' },
   { href: '/admin/pricing', icon: IndianRupee, label: 'Route Pricing' },

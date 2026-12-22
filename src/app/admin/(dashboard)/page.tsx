@@ -1,36 +1,28 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { prisma } from '@/lib/prisma'
-import {
-  CalendarCheck, MapPin, Navigation, Car, MessageSquare,
-  IndianRupee, TrendingUp, Clock,
-} from 'lucide-react'
+import { MapPin, Navigation, Car, IndianRupee, TrendingUp } from 'lucide-react'
 
-export const dynamic = 'force-dynamic'
+// Revalidate every 5 minutes — no force-dynamic DB hit on every load
+export const revalidate = 300
 export const metadata: Metadata = { title: 'Dashboard' }
 
 async function getStats() {
-  const [bookings, cities, routes, vehicles, enquiries, pendingBookings] = await Promise.all([
-    prisma.booking.count().catch(() => 0),
+  const [cities, routes, vehicles] = await Promise.all([
     prisma.city.count({ where: { isActive: true } }).catch(() => 0),
     prisma.route.count({ where: { isActive: true } }).catch(() => 0),
     prisma.vehicle.count({ where: { isActive: true } }).catch(() => 0),
-    prisma.contactEnquiry.count({ where: { isRead: false } }).catch(() => 0),
-    prisma.booking.count({ where: { status: 'PENDING' } }).catch(() => 0),
   ])
-  return { bookings, cities, routes, vehicles, enquiries, pendingBookings }
+  return { cities, routes, vehicles }
 }
 
 export default async function AdminDashboard() {
   const stats = await getStats()
 
   const cards = [
-    { label: 'Total Bookings',   value: stats.bookings,        icon: CalendarCheck, href: '/admin/bookings',               color: 'text-blue-600 bg-blue-50' },
-    { label: 'Pending Bookings', value: stats.pendingBookings, icon: Clock,         href: '/admin/bookings?status=PENDING', color: 'text-yellow-600 bg-yellow-50' },
-    { label: 'Unread Enquiries', value: stats.enquiries,       icon: MessageSquare, href: '/admin/enquiries',               color: 'text-purple-600 bg-purple-50' },
-    { label: 'Active Cities',    value: stats.cities,          icon: MapPin,        href: '/admin/cities',                  color: 'text-green-600 bg-green-50' },
-    { label: 'Active Routes',    value: stats.routes,          icon: Navigation,    href: '/admin/routes',                  color: 'text-indigo-600 bg-indigo-50' },
-    { label: 'Active Vehicles',  value: stats.vehicles,        icon: Car,           href: '/admin/vehicles',                color: 'text-orange-600 bg-orange-50' },
+    { label: 'Active Cities',   value: stats.cities,   icon: MapPin,      href: '/admin/cities',   color: 'text-green-600 bg-green-50' },
+    { label: 'Active Routes',   value: stats.routes,   icon: Navigation,  href: '/admin/routes',   color: 'text-indigo-600 bg-indigo-50' },
+    { label: 'Active Vehicles', value: stats.vehicles, icon: Car,         href: '/admin/vehicles', color: 'text-orange-600 bg-orange-50' },
   ]
 
   return (
@@ -40,8 +32,8 @@ export default async function AdminDashboard() {
         <p className="text-gray-500 text-sm mt-1">Overview of your taxi service.</p>
       </div>
 
-      {/* Stats grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
+      {/* Stats — only 3 light queries */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
         {cards.map((card) => (
           <Link key={card.label} href={card.href}
             className="bg-white rounded-xl p-4 border border-gray-200 hover:shadow-md transition-all group">
@@ -63,12 +55,12 @@ export default async function AdminDashboard() {
           </h2>
           <div className="grid grid-cols-2 gap-3">
             {[
-              { href: '/admin/cities/new',     label: '+ Add City' },
-              { href: '/admin/routes/new',     label: '+ Add Route' },
-              { href: '/admin/vehicles/new',   label: '+ Add Vehicle' },
-              { href: '/admin/blog/categories',label: '+ Add Category' },
-              { href: '/admin/pricing',        label: 'Manage Pricing' },
-              { href: '/admin/seo',            label: 'SEO Settings' },
+              { href: '/admin/cities/new',      label: '+ Add City' },
+              { href: '/admin/routes/new',      label: '+ Add Route' },
+              { href: '/admin/vehicles/new',    label: '+ Add Vehicle' },
+              { href: '/admin/blog/categories', label: '+ Add Category' },
+              { href: '/admin/pricing',         label: 'Manage Pricing' },
+              { href: '/admin/seo',             label: 'SEO Settings' },
             ].map((a) => (
               <Link key={a.href} href={a.href}
                 className="px-3 py-2 text-sm font-medium text-center border border-gray-200 rounded-lg hover:bg-[#0a1628] hover:text-white hover:border-[#0a1628] transition-all">
