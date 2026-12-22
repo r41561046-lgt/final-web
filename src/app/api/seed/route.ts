@@ -244,7 +244,26 @@ export async function GET(req: NextRequest) {
       results.cities = CITIES.length
     }
 
-    // ── STEP 4: Routes (batched by from/to city index) ────────────────────
+    // ── DB SIZE CHECK ──────────────────────────────────────────────────────
+    if (step === 'dbsize') {
+      const sizes = await prisma.$queryRaw<{table_name:string,total_size:string,size_bytes:bigint}[]>`
+        SELECT relname AS table_name,
+               pg_size_pretty(pg_total_relation_size(oid)) AS total_size,
+               pg_total_relation_size(oid) AS size_bytes
+        FROM pg_class
+        WHERE relkind = 'r'
+          AND relnamespace = (SELECT oid FROM pg_namespace WHERE nspname = 'public')
+        ORDER BY pg_total_relation_size(oid) DESC
+      `
+      const dbSize = await prisma.$queryRaw<{db_size:string}[]>`
+        SELECT pg_size_pretty(pg_database_size(current_database())) AS db_size
+      `
+      return NextResponse.json({
+        ok: true,
+        totalDb: dbSize[0]?.db_size,
+        tables: sizes.map(s => ({ table: s.table_name, size: s.total_size, bytes: Number(s.size_bytes) }))
+      })
+    }
     if (step === 'all' || step === 'routes') {
       const fromIdx = parseInt(req.nextUrl.searchParams.get('from') ?? '0')
       const toIdx   = parseInt(req.nextUrl.searchParams.get('to')   ?? '20')
