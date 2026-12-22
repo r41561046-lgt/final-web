@@ -15,6 +15,20 @@ input, textarea {
 }
 
 /* ═══════════════════════════════════════════
+   FIX INVISIBLE ELEMENTS
+   data-reveal elements without JS may be
+   stuck at opacity:0 — force them visible
+═══════════════════════════════════════════ */
+[data-reveal],
+[data-reveal-stagger],
+[data-reveal-stagger] > * {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+  visibility: visible !important;
+}
+
+/* ═══════════════════════════════════════════
    THEME TOKENS
 ═══════════════════════════════════════════ */
 @theme inline {
