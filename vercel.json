@@ -1,0 +1,4 @@
+{
+  "buildCommand": "prisma db push --skip-generate && node scripts/reset-admin.mjs ; next build",
+  "framework": "nextjs"
+}
