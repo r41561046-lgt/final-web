@@ -4,6 +4,7 @@ import './globals.css'
 // NOTE: leaflet/dist/leaflet.css is intentionally NOT imported here.
 // It is imported only on the explore-india pages that actually use maps,
 // avoiding a ~37 KB CSS parse cost on every other page.
+import CustomCursor from '@/components/ui/CustomCursor'
 import {
   SITE_URL,
   SITE_NAME,
@@ -100,6 +101,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     <html lang="en" className={`${plusJakarta.variable} h-full`}>
       <body className="min-h-full flex flex-col">
         {children}
+        <CustomCursor />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLdHtml(organizationJsonLd()) }}
