@@ -1,6 +1,20 @@
 @import "tailwindcss";
 
 /* ═══════════════════════════════════════════
+   RESTORE NATIVE CURSOR — always show arrow
+   (CustomCursor component is disabled)
+═══════════════════════════════════════════ */
+html, body, *, *::before, *::after {
+  cursor: auto !important;
+}
+a, button, [role="button"], label, select, [tabindex] {
+  cursor: pointer !important;
+}
+input, textarea {
+  cursor: text !important;
+}
+
+/* ═══════════════════════════════════════════
    THEME TOKENS
 ═══════════════════════════════════════════ */
 @theme inline {
