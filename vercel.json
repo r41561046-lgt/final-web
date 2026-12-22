@@ -1,4 +1,9 @@
 {
   "buildCommand": "prisma db push --skip-generate && node scripts/reset-admin.mjs ; next build",
-  "framework": "nextjs"
+  "framework": "nextjs",
+  "functions": {
+    "src/app/api/seed/route.ts": {
+      "maxDuration": 300
+    }
+  }
 }
