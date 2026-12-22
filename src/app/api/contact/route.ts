@@ -9,14 +9,13 @@ const ContactSchema = z.object({
   message: z.string().min(5).max(1000),
 })
 
-// DB save removed — enquiries go directly via WhatsApp.
-// No DB write = no storage growth, no DB round-trip on form submit.
+// DB save removed — enquiries go via WhatsApp directly (no DB write, no storage growth)
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json()
     const parsed = ContactSchema.safeParse(body)
     if (!parsed.success) {
-      return Response.json({ error: 'Invalid input', issues: parsed.error.issues }, { status: 400 })
+      return Response.json({ error: 'Invalid input' }, { status: 400 })
     }
     return Response.json({ success: true })
   } catch {
